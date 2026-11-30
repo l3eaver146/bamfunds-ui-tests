@@ -139,7 +139,10 @@ Where a choice costs something, the cost is written down too. How the parts work
 - **Decision:** tests are independent (own context, own objects, own data, no statics, no module state), `fullyParallel: true`, 2 workers by default (`WORKERS`). CI: static checks and self-tests first, then 3 shards with blob reports, then a merge job.
 - **Why:** low load on a real site, and a suite that can grow.
 - **Honest cost:** for 18 tests one CI job would be faster. The shards show the path to scale out.
-- **Not verified:** the workflow had not run when the project was handed in, so the versions of the actions are not checked.
+- **Verified on 2026-11-30:** two runs on GitHub (a private repository), both green. On a push: the static checks and 366 self-tests,
+  then 18 site tests in 3 shards (18 passed, 0 flaky, 43.3 s), then one report from the three blob reports.
+  By hand with `grep` = `LD-01`: one shard ran the test, the two shards with no test passed, and the report was built.
+  The versions of the actions exist. Not seen there: a run with a failed test, and a run for a pull request.
 - **Where:** `playwright.config.ts`, `.github/workflows/ui-tests.yml`, `playwright.merge.config.ts`.
 
 ## 18. One browser: Chromium
@@ -192,6 +195,10 @@ Where a choice costs something, the cost is written down too. How the parts work
 
 - **Decision:** an `auto` fixture (`reportWithoutLocalPaths`) changes the full path of the spec file in every annotation of a test to a path from the folder `tests`.
 - **Why:** Playwright stores the place where an annotation was written, and the HTML report keeps the full path (seen with Playwright 1.65.1). A check of the saved report before hand-in found the path of the project folder on the author's computer 162 times. Every other path in the report already starts at the folder `tests`.
+- **Limit:** this holds for a report that the run itself writes, like the saved one. In CI the shards write blob reports,
+  and `merge-reports` makes the path full again, from the work folder of the build machine, a folder under `/home/runner`
+  (seen in the artifact of the run of 2026-11-30, in 54 annotations).
+  It names a machine of GitHub and no person, so nothing was changed for it.
 - **Rejected:** rewriting the saved HTML file in `scripts/save-report.mjs` (the data is a zip inside the page, so the script would need its own zip reader and writer); saving only the Markdown summary (the HTML report is the one that most people know).
 - **Where:** `src/framework/reporting/annotation-paths.ts`, `src/framework/fixtures.ts`; self-tests in `tests/framework/reporting/annotation-paths.spec.ts` and `tests/framework/fixtures/framework-fixtures.spec.ts`.
 

@@ -83,5 +83,5 @@ The agents wrote most of the code and the documents under these rules. The contr
   A new session of Claude Code 2.1.323 in a clean copy of the project listed the six guides that the model may start
   and the agent `test-reviewer`. `bam-prove-it-fails` is not in that list on purpose: only a person starts it.
   No new scenario was taken through all six steps with them yet.
-- The CI workflow had not run when the project was handed in.
+- In CI, a run with a failed test was not seen: the two runs of 2026-11-30 were green ([README](../README.md), "CI").
 - Firefox and WebKit were not tried.

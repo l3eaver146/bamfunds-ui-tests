@@ -8,6 +8,10 @@ The site is the live site of a real company, so the tests only read: the contact
 **The saved test report of one green run:** [docs/test-report/summary/summary.md](docs/test-report/summary/summary.md)
 (the Playwright HTML report of the same run is in `docs/test-report/html/`, see [Report](#report)).
 
+**Checked end to end on 2026-11-30**, from a clean checkout on a clean machine (GitHub Actions, Ubuntu 24.04, Node.js 22.23.5):
+`npm ci`, the static checks, the 366 self-tests, the 18 site tests in 3 shards, and one report built from the shards.
+Every job was green, and no test needed its second attempt. The numbers are in [CI](#ci).
+
 ## Run it
 
 You need:
@@ -195,7 +199,52 @@ The report names no folder of the computer that made it: every path in it starts
 2. **ui**: the site tests in 3 shards, one worker each, so at most 3 browsers visit the site at once. Each shard writes a blob report.
 3. **report**: `merge-reports` builds one HTML report and one summary, shows the summary on the page of the run, and keeps `test-report/` as an artifact.
 
-**The workflow had not run when the project was handed in**, so the workflow and the versions of the actions in it are not verified.
+### What a real run showed
+
+On 2026-11-30 the code of this hand-in was pushed to a private GitHub repository, and the workflow ran twice
+(Ubuntu 24.04, Node.js 22.23.5, Playwright 1.65.1 with its Chromium 159). Both runs were green.
+
+| Run | Jobs | Tests | Artifact `test-report` |
+|---|---|---|---|
+| On the push, 15:58 UTC. 4 min 4 s from start to end. | check 1 min 30 s; shards 1 min 12 s, 1 min 13 s and 1 min 22 s; report 15 s | 366 self-tests passed in 27.4 s. 18 site tests passed in 43.3 s: 0 failed, 0 flaky. | The HTML report with all 18 tests, and the summary: 19 pages, 121 step pictures, no broken link. |
+| By hand, with `grep` = `LD-01`, 16:05 UTC. 2 min 35 s from start to end. | check 1 min 22 s; shards 50 s, 38 s and 40 s; report 14 s | 366 self-tests passed in 28.0 s. 1 site test passed, in shard 1. Shards 2 and 3 had no test, and they passed. | The HTML report and the summary of this one test. |
+
+`gh run view` for the first run (shortened):
+
+```text
+✓ main UI tests
+Triggered via push
+
+JOBS
+✓ Static checks and self-tests in 1m30s
+✓ Site tests (shard 1 of 3) in 1m12s
+✓ Site tests (shard 2 of 3) in 1m13s
+✓ Site tests (shard 3 of 3) in 1m22s
+✓ One report for all shards in 15s
+
+ANNOTATIONS
+- 366 passed (27.4s)     Static checks and self-tests
+- 18 passed (43.3s)      One report for all shards
+
+ARTIFACTS
+blob-report-1   blob-report-2   blob-report-3   test-report
+```
+
+What these runs prove:
+
+- **The repository is complete.** A machine that had nothing installed got the code, ran `npm ci` from the lock file
+  and passed the type check, the lint and the proof of the lint rules. The code was written on macOS, where a file name
+  with the wrong case of a letter still works. Linux would have stopped on it.
+- **The suite does not depend on the author's machine.** The 18 site tests passed from a GitHub machine in another network,
+  with Node.js 22 (the saved report in `docs/` was made with Node.js 25.9.0), and no test needed its second attempt.
+- **The path of the report works.** Three shards wrote blob reports, and `merge-reports` built one HTML report and one summary
+  from them, with the picture of every step. The reports of both runs were downloaded and opened.
+- **The versions of the actions exist:** `checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `download-artifact@v8`.
+
+Not seen in CI: a run with a failed test (the marks of the `github` reporter, the artifact `self-test-report`,
+the list of failed tests in the summary) and a run for a pull request.
+One difference from a local report: in the HTML report of a CI run the annotations of a test name the work folder
+of the build machine (a folder under `/home/runner`), see decision 25 in [docs/decisions.md](docs/decisions.md).
 
 ## Documents
 
@@ -227,5 +276,6 @@ The report names no folder of the computer that made it: every path in it starts
   These runs are the reason for the one retry. A retry does not promise a green run on such an evening.
 - The saved report is from the run of 2026-11-30 15:26 UTC, made with the code as it is handed in:
   18 passed in 42.2 s, and no test needed its second attempt.
-- The CI workflow had not run when the project was handed in.
+- CI: two runs on 2026-11-30, both green (see [CI](#ci)). A run with a failed test and a run for a pull request were not seen there.
 - Node.js 22 is the reference version (`.nvmrc`, and CI). The saved report was made on macOS with Node.js 25.9.0.
+  The CI runs used Node.js 22.23.5 on Linux.
