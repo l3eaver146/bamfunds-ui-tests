@@ -1,0 +1,33 @@
+2026-11-30T15:26:57.851Z | INFO  | TEST | START  CF-03 Only Last Name is empty: "required" under Last Name
+2026-11-30T15:26:57.905Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:26:57.905Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:26:57.905Z | INFO  | UI   | Open the address /
+2026-11-30T15:26:59.566Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:00.442Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:00.485Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:27:00.485Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:27:01.475Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:27:01.513Z | INFO  | STEP | START  3. Fill the contact form. First Name "Sibyl"; E-mail Address "sibyl_kuhn74@example.com"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0130"; Topic "Media Requests"; Your Message "Automated UI test. This message must never be sent. Please ignore it."; empty: Last Name
+2026-11-30T15:27:01.513Z | INFO  | UI   | Type "Sibyl" into field "First Name"
+2026-11-30T15:27:01.519Z | INFO  | UI   | Type "sibyl_kuhn74@example.com" into field "E-mail Address"
+2026-11-30T15:27:01.524Z | INFO  | UI   | Type "QA automation test" into field "Company/School Name"
+2026-11-30T15:27:01.530Z | INFO  | UI   | Type "+1 312 555 0130" into field "Phone Number"
+2026-11-30T15:27:01.534Z | INFO  | UI   | Select "Media Requests" in list "Topic"
+2026-11-30T15:27:01.538Z | INFO  | UI   | Type "Automated UI test. This message must never be sent. Please ignore it." into field "Your Message"
+2026-11-30T15:27:01.548Z | INFO  | STEP | PASSED 3. Fill the contact form. First Name "Sibyl"; E-mail Address "sibyl_kuhn74@example.com"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0130"; Topic "Media Requests"; Your Message "Automated UI test. This message must never be sent. Please ignore it."; empty: Last Name
+2026-11-30T15:27:01.590Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:27:01.792Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:27:01.802Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:01.805Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:01.807Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:01.808Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:01.944Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:27:01.944Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:27:01.950Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:27:01.981Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:27:01.999Z | INFO  | STEP | START  5. Check the errors of the form. Last Name: "This field is required"; no error under the other fields
+2026-11-30T15:27:02.026Z | INFO  | STEP | PASSED 5. Check the errors of the form. Last Name: "This field is required"; no error under the other fields
+2026-11-30T15:27:02.115Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:02.189Z | INFO  | UI   | Read the chosen option of list "Topic": "Media Requests"
+2026-11-30T15:27:02.190Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:02.244Z | INFO  | TEST | END    passed

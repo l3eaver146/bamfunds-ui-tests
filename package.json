@@ -1,0 +1,32 @@
+{
+  "name": "bamfunds-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI automation tests for https://www.bamfunds.com (Playwright + TypeScript)",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:site": "playwright test --project=chromium",
+    "test:self": "playwright test --project=self-test",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:headed": "playwright test --project=chromium --headed",
+    "report": "playwright show-report test-report/html",
+    "report:merge": "playwright merge-reports -c playwright.merge.config.ts",
+    "report:save": "node scripts/save-report.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:rules": "node scripts/check-lint-rules.mjs",
+    "check": "npm run typecheck && npm run lint && npm run lint:rules"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

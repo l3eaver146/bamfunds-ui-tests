@@ -1,0 +1,33 @@
+2026-11-30T15:27:02.281Z | INFO  | TEST | START  CF-05 Only Your Message is empty: "required" under Your Message
+2026-11-30T15:27:02.322Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:27:02.323Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:02.323Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:03.747Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:04.001Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:04.039Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:27:04.039Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:27:04.929Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:27:04.938Z | INFO  | STEP | START  3. Fill the contact form. First Name "Flora"; Last Name "O'Reilly-Deckow"; E-mail Address "flora_oreilly-deckow@example.com"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0176"; Topic "General"; empty: Your Message
+2026-11-30T15:27:04.938Z | INFO  | UI   | Type "Flora" into field "First Name"
+2026-11-30T15:27:04.945Z | INFO  | UI   | Type "O'Reilly-Deckow" into field "Last Name"
+2026-11-30T15:27:04.952Z | INFO  | UI   | Type "flora_oreilly-deckow@example.com" into field "E-mail Address"
+2026-11-30T15:27:04.959Z | INFO  | UI   | Type "QA automation test" into field "Company/School Name"
+2026-11-30T15:27:04.963Z | INFO  | UI   | Type "+1 312 555 0176" into field "Phone Number"
+2026-11-30T15:27:04.969Z | INFO  | UI   | Select "General" in list "Topic"
+2026-11-30T15:27:04.974Z | INFO  | STEP | PASSED 3. Fill the contact form. First Name "Flora"; Last Name "O'Reilly-Deckow"; E-mail Address "flora_oreilly-deckow@example.com"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0176"; Topic "General"; empty: Your Message
+2026-11-30T15:27:05.021Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:27:05.670Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:27:05.676Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:05.678Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:05.679Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:05.680Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:05.878Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:27:05.885Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:27:05.894Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:27:05.923Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:27:05.942Z | INFO  | STEP | START  5. Check the errors of the form. Your Message: "This field is required"; no error under the other fields
+2026-11-30T15:27:05.967Z | INFO  | STEP | PASSED 5. Check the errors of the form. Your Message: "This field is required"; no error under the other fields
+2026-11-30T15:27:06.014Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:06.050Z | INFO  | UI   | Read the chosen option of list "Topic": "General"
+2026-11-30T15:27:06.051Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:06.097Z | INFO  | TEST | END    passed

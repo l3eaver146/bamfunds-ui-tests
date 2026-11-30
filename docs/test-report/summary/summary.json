@@ -1,0 +1,1444 @@
+{
+  "status": "passed",
+  "startedAt": "2026-11-30T15:26:52.244Z",
+  "durationMs": 42176,
+  "facts": {
+    "playwright": "1.65.1",
+    "node": "v25.9.0",
+    "os": "darwin 25.0.0 (arm64)",
+    "workers": 2,
+    "projects": [
+      "chromium"
+    ]
+  },
+  "totals": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "errors": [],
+  "tests": [
+    {
+      "key": "chromium-CF-01",
+      "id": "CF-01",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-01 An empty form shows \"required\" under every field with a star",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "smoke",
+      "severity": "critical",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 2829573970"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4807,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2502,
+          "screenshot": "tests/chromium-CF-01/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 982,
+          "screenshot": "tests/chromium-CF-01/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. empty: First Name, Last Name, E-mail Address, Company/School Name, Phone Number, Topic, Your Message",
+          "status": "passed",
+          "durationMs": 43,
+          "screenshot": "tests/chromium-CF-01/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 938,
+          "screenshot": "tests/chromium-CF-01/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. First Name: \"This field is required\"; Last Name: \"This field is required\"; E-mail Address: \"This field is required\"; Your Message: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 112,
+          "screenshot": "tests/chromium-CF-01/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 81,
+          "screenshot": "tests/chromium-CF-01/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-01/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-02",
+      "id": "CF-02",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-02 Only First Name is empty: \"required\" under First Name",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 3764030828"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4751,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2275,
+          "screenshot": "tests/chromium-CF-02/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 1028,
+          "screenshot": "tests/chromium-CF-02/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. Last Name \"Morissette\"; E-mail Address \"grace.morissette37@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0102\"; Topic \"General\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"; empty: First Name",
+          "status": "passed",
+          "durationMs": 172,
+          "screenshot": "tests/chromium-CF-02/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 946,
+          "screenshot": "tests/chromium-CF-02/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. First Name: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 73,
+          "screenshot": "tests/chromium-CF-02/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 104,
+          "screenshot": "tests/chromium-CF-02/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-02/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-03",
+      "id": "CF-03",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-03 Only Last Name is empty: \"required\" under Last Name",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 3793087449"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4425,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2579,
+          "screenshot": "tests/chromium-CF-03/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 1028,
+          "screenshot": "tests/chromium-CF-03/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Sibyl\"; E-mail Address \"sibyl_kuhn74@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0130\"; Topic \"Media Requests\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"; empty: Last Name",
+          "status": "passed",
+          "durationMs": 76,
+          "screenshot": "tests/chromium-CF-03/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 409,
+          "screenshot": "tests/chromium-CF-03/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Last Name: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 113,
+          "screenshot": "tests/chromium-CF-03/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 128,
+          "screenshot": "tests/chromium-CF-03/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-03/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-04",
+      "id": "CF-04",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-04 Only E-mail Address is empty: \"required\" under E-mail Address",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 2210088150"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 5419,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2181,
+          "screenshot": "tests/chromium-CF-04/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 1932,
+          "screenshot": "tests/chromium-CF-04/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Timothy\"; Last Name \"Muller\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0126\"; Topic \"Investor Relations\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"; empty: E-mail Address",
+          "status": "passed",
+          "durationMs": 193,
+          "screenshot": "tests/chromium-CF-04/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 904,
+          "screenshot": "tests/chromium-CF-04/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. E-mail Address: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 73,
+          "screenshot": "tests/chromium-CF-04/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 67,
+          "screenshot": "tests/chromium-CF-04/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-04/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-05",
+      "id": "CF-05",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-05 Only Your Message is empty: \"required\" under Your Message",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 3104987689"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3852,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1716,
+          "screenshot": "tests/chromium-CF-05/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 899,
+          "screenshot": "tests/chromium-CF-05/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Flora\"; Last Name \"O'Reilly-Deckow\"; E-mail Address \"flora_oreilly-deckow@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0176\"; Topic \"General\"; empty: Your Message",
+          "status": "passed",
+          "durationMs": 83,
+          "screenshot": "tests/chromium-CF-05/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 920,
+          "screenshot": "tests/chromium-CF-05/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Your Message: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 72,
+          "screenshot": "tests/chromium-CF-05/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 82,
+          "screenshot": "tests/chromium-CF-05/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-05/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-06",
+      "id": "CF-06",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-06 A required field with only spaces counts as empty",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 1000838452"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4055,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1939,
+          "screenshot": "tests/chromium-CF-06/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 914,
+          "screenshot": "tests/chromium-CF-06/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"   \"; Last Name \"   \"; E-mail Address \"skylar.quitzon@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0114\"; Topic \"General\"; Your Message \"   \"",
+          "status": "passed",
+          "durationMs": 77,
+          "screenshot": "tests/chromium-CF-06/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 908,
+          "screenshot": "tests/chromium-CF-06/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. First Name: \"This field is required\"; Last Name: \"This field is required\"; Your Message: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 74,
+          "screenshot": "tests/chromium-CF-06/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 66,
+          "screenshot": "tests/chromium-CF-06/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-06/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-07",
+      "id": "CF-07",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-07 Letters in Phone Number: \"Invalid phone number\"",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 1830050460"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4223,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2046,
+          "screenshot": "tests/chromium-CF-07/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 933,
+          "screenshot": "tests/chromium-CF-07/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Penny\"; Last Name \"Muller\"; E-mail Address \"penny.muller10@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"abc\"; Topic \"Media Requests\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"",
+          "status": "passed",
+          "durationMs": 130,
+          "screenshot": "tests/chromium-CF-07/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 902,
+          "screenshot": "tests/chromium-CF-07/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Phone Number: \"Invalid phone number\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 74,
+          "screenshot": "tests/chromium-CF-07/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 67,
+          "screenshot": "tests/chromium-CF-07/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-07/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-08",
+      "id": "CF-08",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-08 A phone number of two digits is too short: \"Invalid phone number\"",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 4198643701"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4077,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1906,
+          "screenshot": "tests/chromium-CF-08/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 917,
+          "screenshot": "tests/chromium-CF-08/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Ed\"; Last Name \"Bauch\"; E-mail Address \"ed.bauch@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"12\"; Topic \"General\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"",
+          "status": "passed",
+          "durationMs": 124,
+          "screenshot": "tests/chromium-CF-08/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 926,
+          "screenshot": "tests/chromium-CF-08/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Phone Number: \"Invalid phone number\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 75,
+          "screenshot": "tests/chromium-CF-08/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 65,
+          "screenshot": "tests/chromium-CF-08/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-08/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-09",
+      "id": "CF-09",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-09 Two different problems show two different errors, each under its own field",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 3117011290"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4308,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2554,
+          "screenshot": "tests/chromium-CF-09/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 970,
+          "screenshot": "tests/chromium-CF-09/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. Last Name \"Wolff\"; E-mail Address \"jaycee_wolff@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"abc\"; Topic \"Media Requests\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"; empty: First Name",
+          "status": "passed",
+          "durationMs": 139,
+          "screenshot": "tests/chromium-CF-09/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 409,
+          "screenshot": "tests/chromium-CF-09/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. First Name: \"This field is required\"; Phone Number: \"Invalid phone number\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 72,
+          "screenshot": "tests/chromium-CF-09/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 83,
+          "screenshot": "tests/chromium-CF-09/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-09/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-10",
+      "id": "CF-10",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-10 Unusual but valid values get no error",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 429021914"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3756,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2085,
+          "screenshot": "tests/chromium-CF-10/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 988,
+          "screenshot": "tests/chromium-CF-10/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Anne-Marie\"; Last Name \"O'Malley-Smith\"; E-mail Address \"first.last+tag@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0100\"; Topic \"General\"; empty: Your Message",
+          "status": "passed",
+          "durationMs": 86,
+          "screenshot": "tests/chromium-CF-10/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 407,
+          "screenshot": "tests/chromium-CF-10/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Your Message: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 57,
+          "screenshot": "tests/chromium-CF-10/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 67,
+          "screenshot": "tests/chromium-CF-10/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-10/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-11",
+      "id": "CF-11",
+      "groups": [
+        "Contact form: validation by the page"
+      ],
+      "title": "CF-11 The fields without a star may stay empty",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 13,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 937528820"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3862,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1677,
+          "screenshot": "tests/chromium-CF-11/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 941,
+          "screenshot": "tests/chromium-CF-11/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Lou\"; Last Name \"Streich\"; E-mail Address \"lou_streich@example.com\"; empty: Company/School Name, Phone Number, Topic, Your Message",
+          "status": "passed",
+          "durationMs": 118,
+          "screenshot": "tests/chromium-CF-11/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 915,
+          "screenshot": "tests/chromium-CF-11/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. Your Message: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 74,
+          "screenshot": "tests/chromium-CF-11/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 65,
+          "screenshot": "tests/chromium-CF-11/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-11/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-12",
+      "id": "CF-12",
+      "groups": [
+        "Contact form: validation of the e-mail format by the browser"
+      ],
+      "title": "CF-12 The browser stops an e-mail without the at sign",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 35,
+      "suite": "smoke",
+      "severity": "critical",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 4262259231"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4194,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 2490,
+          "screenshot": "tests/chromium-CF-12/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 914,
+          "screenshot": "tests/chromium-CF-12/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Samson\"; Last Name \"Feil\"; E-mail Address \"not-an-email\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0118\"; Topic \"Request a Campus Visit\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"",
+          "status": "passed",
+          "durationMs": 177,
+          "screenshot": "tests/chromium-CF-12/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 406,
+          "screenshot": "tests/chromium-CF-12/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check that the browser stopped the form at the e-mail field, and the page shows no error of its own",
+          "status": "passed",
+          "durationMs": 74,
+          "screenshot": "tests/chromium-CF-12/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 65,
+          "screenshot": "tests/chromium-CF-12/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-12/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-13",
+      "id": "CF-13",
+      "groups": [
+        "Contact form: validation of the e-mail format by the browser"
+      ],
+      "title": "CF-13 The browser stops an e-mail with nothing before the at sign",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 35,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 118182164"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3832,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1611,
+          "screenshot": "tests/chromium-CF-13/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 917,
+          "screenshot": "tests/chromium-CF-13/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Kacey\"; Last Name \"Ledner\"; E-mail Address \"@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0159\"; Topic \"Employment Verification\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"",
+          "status": "passed",
+          "durationMs": 96,
+          "screenshot": "tests/chromium-CF-13/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 946,
+          "screenshot": "tests/chromium-CF-13/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check that the browser stopped the form at the e-mail field, and the page shows no error of its own",
+          "status": "passed",
+          "durationMs": 101,
+          "screenshot": "tests/chromium-CF-13/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 80,
+          "screenshot": "tests/chromium-CF-13/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-13/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-14",
+      "id": "CF-14",
+      "groups": [
+        "Contact form: validation of the e-mail format by the browser"
+      ],
+      "title": "CF-14 The browser stops an e-mail with nothing after the at sign",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 35,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: invalid inputs show correct error messages",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 537661082"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3849,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1697,
+          "screenshot": "tests/chromium-CF-14/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 913,
+          "screenshot": "tests/chromium-CF-14/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. First Name \"Kane\"; Last Name \"Kautzer\"; E-mail Address \"user@\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0104\"; Topic \"Investor Relations\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"",
+          "status": "passed",
+          "durationMs": 115,
+          "screenshot": "tests/chromium-CF-14/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 918,
+          "screenshot": "tests/chromium-CF-14/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check that the browser stopped the form at the e-mail field, and the page shows no error of its own",
+          "status": "passed",
+          "durationMs": 77,
+          "screenshot": "tests/chromium-CF-14/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 63,
+          "screenshot": "tests/chromium-CF-14/06.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-14/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-CF-15",
+      "id": "CF-15",
+      "groups": [
+        "Contact form: correction of a wrong field"
+      ],
+      "title": "CF-15 The error of a field goes away when the visitor corrects the field, and the other error stays",
+      "project": "chromium",
+      "file": "site/contact-form/contact-form.spec.ts",
+      "line": 64,
+      "suite": "regression",
+      "severity": "medium",
+      "areas": [
+        "contact-form"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 2: required fields trigger validation errors",
+      "annotations": [
+        {
+          "type": "data-seed",
+          "description": "run seed 20261128, test seed 1531994823"
+        }
+      ],
+      "status": "passed",
+      "durationMs": 4110,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1920,
+          "screenshot": "tests/chromium-CF-15/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"Contact Us\" in the footer",
+          "status": "passed",
+          "durationMs": 930,
+          "screenshot": "tests/chromium-CF-15/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Fill the contact form. E-mail Address \"monroe_kunde-schumm96@example.com\"; Company/School Name \"QA automation test\"; Phone Number \"+1 312 555 0136\"; Topic \"Request a Campus Visit\"; Your Message \"Automated UI test. This message must never be sent. Please ignore it.\"; empty: First Name, Last Name",
+          "status": "passed",
+          "durationMs": 75,
+          "screenshot": "tests/chromium-CF-15/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Go offline and click \"Submit\"",
+          "status": "passed",
+          "durationMs": 910,
+          "screenshot": "tests/chromium-CF-15/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Check the errors of the form. First Name: \"This field is required\"; Last Name: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 57,
+          "screenshot": "tests/chromium-CF-15/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Type \"Monroe\" into the field \"First Name\"",
+          "status": "passed",
+          "durationMs": 26,
+          "screenshot": "tests/chromium-CF-15/06.jpg"
+        },
+        {
+          "number": 7,
+          "title": "Check the errors of the form. Last Name: \"This field is required\"; no error under the other fields",
+          "status": "passed",
+          "durationMs": 56,
+          "screenshot": "tests/chromium-CF-15/07.jpg"
+        },
+        {
+          "number": 8,
+          "title": "Check that the form was not sent: it still shows the typed values, and the page sent nothing",
+          "status": "passed",
+          "durationMs": 67,
+          "screenshot": "tests/chromium-CF-15/08.jpg"
+        }
+      ],
+      "log": "tests/chromium-CF-15/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-LD-01",
+      "id": "LD-01",
+      "groups": [],
+      "title": "LD-01 The Leadership page shows the three founders of the firm",
+      "project": "chromium",
+      "file": "site/leadership/founders.spec.ts",
+      "line": 16,
+      "suite": "smoke",
+      "severity": "critical",
+      "areas": [
+        "leadership"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 1 \"Founders\"",
+      "annotations": [],
+      "status": "passed",
+      "durationMs": 2827,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1674,
+          "screenshot": "tests/chromium-LD-01/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Hover over \"About Us\" in the header",
+          "status": "passed",
+          "durationMs": 117,
+          "screenshot": "tests/chromium-LD-01/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Click \"Leadership\" in the menu \"About Us\"",
+          "status": "passed",
+          "durationMs": 914,
+          "screenshot": "tests/chromium-LD-01/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Check that the group \"Founders\" shows exactly these people: Dmitry Balyasny, Taylor O'Malley, Scott Schroeder",
+          "status": "passed",
+          "durationMs": 69,
+          "screenshot": "tests/chromium-LD-01/04.jpg"
+        }
+      ],
+      "log": "tests/chromium-LD-01/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-LD-02",
+      "id": "LD-02",
+      "groups": [],
+      "title": "LD-02 A founder card opens the profile of this founder, and the profile links lead to profiles that agree with their cards",
+      "project": "chromium",
+      "file": "site/leadership/leader-profile.spec.ts",
+      "line": 17,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "leadership"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 3: Additional scenario LD-02 (docs/test-scenarios.md)",
+      "annotations": [],
+      "status": "passed",
+      "durationMs": 5167,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 1796,
+          "screenshot": "tests/chromium-LD-02/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Hover over \"About Us\" in the header",
+          "status": "passed",
+          "durationMs": 132,
+          "screenshot": "tests/chromium-LD-02/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Click \"Leadership\" in the menu \"About Us\"",
+          "status": "passed",
+          "durationMs": 918,
+          "screenshot": "tests/chromium-LD-02/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Read the cards of all the leaders",
+          "status": "passed",
+          "durationMs": 215,
+          "screenshot": "tests/chromium-LD-02/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Click the card of Dmitry Balyasny in the group \"Founders\"",
+          "status": "passed",
+          "durationMs": 398,
+          "screenshot": "tests/chromium-LD-02/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer",
+          "status": "passed",
+          "durationMs": 34,
+          "screenshot": "tests/chromium-LD-02/06.jpg"
+        },
+        {
+          "number": 7,
+          "title": "Check that the profile shows a loaded photo of Dmitry Balyasny",
+          "status": "passed",
+          "durationMs": 32,
+          "screenshot": "tests/chromium-LD-02/07.jpg"
+        },
+        {
+          "number": 8,
+          "title": "Click \"Next Profile\"",
+          "status": "passed",
+          "durationMs": 375,
+          "screenshot": "tests/chromium-LD-02/08.jpg"
+        },
+        {
+          "number": 9,
+          "title": "Check that the page is the profile of another person, not of Dmitry Balyasny",
+          "status": "passed",
+          "durationMs": 26,
+          "screenshot": "tests/chromium-LD-02/09.jpg"
+        },
+        {
+          "number": 10,
+          "title": "Check that the page is the profile of Scott Schroeder, Co-Founding Partner",
+          "status": "passed",
+          "durationMs": 34,
+          "screenshot": "tests/chromium-LD-02/10.jpg"
+        },
+        {
+          "number": 11,
+          "title": "Click \"Previous Profile\"",
+          "status": "passed",
+          "durationMs": 501,
+          "screenshot": "tests/chromium-LD-02/11.jpg"
+        },
+        {
+          "number": 12,
+          "title": "Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer",
+          "status": "passed",
+          "durationMs": 27,
+          "screenshot": "tests/chromium-LD-02/12.jpg"
+        },
+        {
+          "number": 13,
+          "title": "Click \"See our leaders\"",
+          "status": "passed",
+          "durationMs": 530,
+          "screenshot": "tests/chromium-LD-02/13.jpg"
+        },
+        {
+          "number": 14,
+          "title": "Check that the Leadership page is open",
+          "status": "passed",
+          "durationMs": 34,
+          "screenshot": "tests/chromium-LD-02/14.jpg"
+        }
+      ],
+      "log": "tests/chromium-LD-02/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    },
+    {
+      "key": "chromium-NW-01",
+      "id": "NW-01",
+      "groups": [],
+      "title": "NW-01 A visitor goes to page 2 of the news list, opens an article, and the Back button returns to page 2",
+      "project": "chromium",
+      "file": "site/news/news-paging.spec.ts",
+      "line": 16,
+      "suite": "regression",
+      "severity": "high",
+      "areas": [
+        "news"
+      ],
+      "owner": "Vladislav Praskov",
+      "requirement": "Task, scenario 3: Additional scenario NW-01 (docs/test-scenarios.md)",
+      "annotations": [],
+      "status": "passed",
+      "durationMs": 7803,
+      "retries": 0,
+      "errors": [],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Open the home page",
+          "status": "passed",
+          "durationMs": 3557,
+          "screenshot": "tests/chromium-NW-01/01.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Click \"News & Insights\" in the header",
+          "status": "passed",
+          "durationMs": 933,
+          "screenshot": "tests/chromium-NW-01/02.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Read the article cards of the list",
+          "status": "passed",
+          "durationMs": 114,
+          "screenshot": "tests/chromium-NW-01/03.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Click the page number 2 under the list",
+          "status": "passed",
+          "durationMs": 902,
+          "screenshot": "tests/chromium-NW-01/04.jpg"
+        },
+        {
+          "number": 5,
+          "title": "Read the article cards of the list",
+          "status": "passed",
+          "durationMs": 64,
+          "screenshot": "tests/chromium-NW-01/05.jpg"
+        },
+        {
+          "number": 6,
+          "title": "Check that the address is the address of page 2 of the list",
+          "status": "passed",
+          "durationMs": 33,
+          "screenshot": "tests/chromium-NW-01/06.jpg"
+        },
+        {
+          "number": 7,
+          "title": "Check that the two pages of the list have no article in common",
+          "status": "passed",
+          "durationMs": 33,
+          "screenshot": "tests/chromium-NW-01/07.jpg"
+        },
+        {
+          "number": 8,
+          "title": "Click the first card of the list: \"From Intern to Full-Time Engineer\"",
+          "status": "passed",
+          "durationMs": 1918,
+          "screenshot": "tests/chromium-NW-01/08.jpg"
+        },
+        {
+          "number": 9,
+          "title": "Check that the page is the article \"From Intern to Full-Time Engineer\"",
+          "status": "passed",
+          "durationMs": 35,
+          "screenshot": "tests/chromium-NW-01/09.jpg"
+        },
+        {
+          "number": 10,
+          "title": "Go back in the browser",
+          "status": "passed",
+          "durationMs": 66,
+          "screenshot": "tests/chromium-NW-01/10.jpg"
+        },
+        {
+          "number": 11,
+          "title": "Check that the list is on page 2 again, with \"From Intern to Full-Time Engineer\" as its first article",
+          "status": "passed",
+          "durationMs": 31,
+          "screenshot": "tests/chromium-NW-01/11.jpg"
+        }
+      ],
+      "log": "tests/chromium-NW-01/test-log.txt",
+      "logWarnings": 0,
+      "logErrors": 0
+    }
+  ]
+}

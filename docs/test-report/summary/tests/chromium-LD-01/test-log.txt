@@ -1,0 +1,15 @@
+2026-11-30T15:27:23.290Z | INFO  | TEST | START  LD-01 The Leadership page shows the three founders of the firm
+2026-11-30T15:27:23.320Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:23.320Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:24.728Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:24.945Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:24.994Z | INFO  | STEP | START  2. Hover over "About Us" in the header
+2026-11-30T15:27:24.994Z | INFO  | UI   | Hover over menu "About Us" of the header
+2026-11-30T15:27:25.076Z | INFO  | STEP | PASSED 2. Hover over "About Us" in the header
+2026-11-30T15:27:25.111Z | INFO  | STEP | START  3. Click "Leadership" in the menu "About Us"
+2026-11-30T15:27:25.111Z | INFO  | UI   | Click link "Leadership" of menu "About Us" of the header
+2026-11-30T15:27:26.000Z | INFO  | STEP | PASSED 3. Click "Leadership" in the menu "About Us"
+2026-11-30T15:27:26.025Z | INFO  | STEP | START  4. Check that the group "Founders" shows exactly these people: Dmitry Balyasny, Taylor O'Malley, Scott Schroeder
+2026-11-30T15:27:26.025Z | INFO  | UI   | Scroll to card 1 of the group "Founders"
+2026-11-30T15:27:26.082Z | INFO  | STEP | PASSED 4. Check that the group "Founders" shows exactly these people: Dmitry Balyasny, Taylor O'Malley, Scott Schroeder
+2026-11-30T15:27:26.094Z | INFO  | TEST | END    passed

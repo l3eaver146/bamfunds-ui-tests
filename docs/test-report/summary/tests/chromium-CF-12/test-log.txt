@@ -1,0 +1,36 @@
+2026-11-30T15:27:15.236Z | INFO  | TEST | START  CF-12 The browser stops an e-mail without the at sign
+2026-11-30T15:27:15.265Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:27:15.265Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:15.265Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:16.838Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:17.702Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:17.755Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:27:17.755Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:27:18.647Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:27:18.670Z | INFO  | STEP | START  3. Fill the contact form. First Name "Samson"; Last Name "Feil"; E-mail Address "not-an-email"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0118"; Topic "Request a Campus Visit"; Your Message "Automated UI test. This message must never be sent. Please ignore it."
+2026-11-30T15:27:18.670Z | INFO  | UI   | Type "Samson" into field "First Name"
+2026-11-30T15:27:18.730Z | INFO  | UI   | Type "Feil" into field "Last Name"
+2026-11-30T15:27:18.750Z | INFO  | UI   | Type "not-an-email" into field "E-mail Address"
+2026-11-30T15:27:18.755Z | INFO  | UI   | Type "QA automation test" into field "Company/School Name"
+2026-11-30T15:27:18.759Z | INFO  | UI   | Type "+1 312 555 0118" into field "Phone Number"
+2026-11-30T15:27:18.764Z | INFO  | UI   | Select "Request a Campus Visit" in list "Topic"
+2026-11-30T15:27:18.769Z | INFO  | UI   | Type "Automated UI test. This message must never be sent. Please ignore it." into field "Your Message"
+2026-11-30T15:27:18.774Z | INFO  | STEP | PASSED 3. Fill the contact form. First Name "Samson"; Last Name "Feil"; E-mail Address "not-an-email"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0118"; Topic "Request a Campus Visit"; Your Message "Automated UI test. This message must never be sent. Please ignore it."
+2026-11-30T15:27:18.848Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:27:19.053Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:27:19.058Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:19.059Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:19.060Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:19.061Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:19.202Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:27:19.202Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:27:19.207Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:27:19.238Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:27:19.254Z | INFO  | STEP | START  5. Check that the browser stopped the form at the e-mail field, and the page shows no error of its own
+2026-11-30T15:27:19.258Z | INFO  | UI   | Read the number of "invalid" events of field "E-mail Address": 1
+2026-11-30T15:27:19.264Z | INFO  | UI   | Read the browser validation of field "E-mail Address": {"valid":false,"typeMismatch":true,"message":"Please include an '@' in the email address. 'not-an-email' is missing an '@'."}
+2026-11-30T15:27:19.282Z | INFO  | STEP | PASSED 5. Check that the browser stopped the form at the e-mail field, and the page shows no error of its own
+2026-11-30T15:27:19.328Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:19.346Z | INFO  | UI   | Read the chosen option of list "Topic": "Request a Campus Visit"
+2026-11-30T15:27:19.346Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:19.394Z | INFO  | TEST | END    passed

@@ -1,0 +1,33 @@
+2026-11-30T15:27:10.367Z | INFO  | TEST | START  CF-09 Two different problems show two different errors, each under its own field
+2026-11-30T15:27:10.409Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:27:10.410Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:10.410Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:12.465Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:12.911Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:12.964Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:27:12.964Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:27:13.909Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:27:13.934Z | INFO  | STEP | START  3. Fill the contact form. Last Name "Wolff"; E-mail Address "jaycee_wolff@example.com"; Company/School Name "QA automation test"; Phone Number "abc"; Topic "Media Requests"; Your Message "Automated UI test. This message must never be sent. Please ignore it."; empty: First Name
+2026-11-30T15:27:13.934Z | INFO  | UI   | Type "Wolff" into field "Last Name"
+2026-11-30T15:27:13.941Z | INFO  | UI   | Type "jaycee_wolff@example.com" into field "E-mail Address"
+2026-11-30T15:27:13.947Z | INFO  | UI   | Type "QA automation test" into field "Company/School Name"
+2026-11-30T15:27:13.961Z | INFO  | UI   | Type "abc" into field "Phone Number"
+2026-11-30T15:27:13.968Z | INFO  | UI   | Select "Media Requests" in list "Topic"
+2026-11-30T15:27:13.973Z | INFO  | UI   | Type "Automated UI test. This message must never be sent. Please ignore it." into field "Your Message"
+2026-11-30T15:27:13.981Z | INFO  | STEP | PASSED 3. Fill the contact form. Last Name "Wolff"; E-mail Address "jaycee_wolff@example.com"; Company/School Name "QA automation test"; Phone Number "abc"; Topic "Media Requests"; Your Message "Automated UI test. This message must never be sent. Please ignore it."; empty: First Name
+2026-11-30T15:27:14.073Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:27:14.392Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:27:14.398Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:14.400Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:14.400Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:14.401Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:14.426Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:27:14.426Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:27:14.430Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:27:14.465Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:27:14.483Z | INFO  | STEP | START  5. Check the errors of the form. First Name: "This field is required"; Phone Number: "Invalid phone number"; no error under the other fields
+2026-11-30T15:27:14.511Z | INFO  | STEP | PASSED 5. Check the errors of the form. First Name: "This field is required"; Phone Number: "Invalid phone number"; no error under the other fields
+2026-11-30T15:27:14.555Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:14.590Z | INFO  | UI   | Read the chosen option of list "Topic": "Media Requests"
+2026-11-30T15:27:14.591Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:14.638Z | INFO  | TEST | END    passed

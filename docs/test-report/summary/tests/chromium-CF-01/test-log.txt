@@ -1,0 +1,27 @@
+2026-11-30T15:26:53.135Z | INFO  | TEST | START  CF-01 An empty form shows "required" under every field with a star
+2026-11-30T15:26:53.203Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:26:53.203Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:26:53.203Z | INFO  | UI   | Open the address /
+2026-11-30T15:26:55.201Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:26:55.657Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:26:55.705Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:26:55.705Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:26:56.666Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:26:56.687Z | INFO  | STEP | START  3. Fill the contact form. empty: First Name, Last Name, E-mail Address, Company/School Name, Phone Number, Topic, Your Message
+2026-11-30T15:26:56.688Z | INFO  | STEP | PASSED 3. Fill the contact form. empty: First Name, Last Name, E-mail Address, Company/School Name, Phone Number, Topic, Your Message
+2026-11-30T15:26:56.730Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:26:57.222Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:26:57.231Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:26:57.234Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:26:57.237Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:26:57.239Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:26:57.591Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:26:57.591Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:26:57.600Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:26:57.640Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:26:57.668Z | INFO  | STEP | START  5. Check the errors of the form. First Name: "This field is required"; Last Name: "This field is required"; E-mail Address: "This field is required"; Your Message: "This field is required"; no error under the other fields
+2026-11-30T15:26:57.722Z | INFO  | STEP | PASSED 5. Check the errors of the form. First Name: "This field is required"; Last Name: "This field is required"; E-mail Address: "This field is required"; Your Message: "This field is required"; no error under the other fields
+2026-11-30T15:26:57.780Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:26:57.816Z | INFO  | UI   | Read the chosen option of list "Topic": "Please select a topic"
+2026-11-30T15:26:57.817Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:26:57.863Z | INFO  | TEST | END    passed

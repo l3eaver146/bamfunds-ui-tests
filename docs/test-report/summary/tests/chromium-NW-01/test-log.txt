@@ -1,0 +1,81 @@
+2026-11-30T15:27:26.501Z | INFO  | TEST | START  NW-01 A visitor goes to page 2 of the news list, opens an article, and the Back button returns to page 2
+2026-11-30T15:27:26.528Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:26.528Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:28.231Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:30.057Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:30.085Z | INFO  | STEP | START  2. Click "News & Insights" in the header
+2026-11-30T15:27:30.086Z | INFO  | UI   | Click link "News & Insights" of the header
+2026-11-30T15:27:31.002Z | INFO  | STEP | PASSED 2. Click "News & Insights" in the header
+2026-11-30T15:27:31.018Z | INFO  | STEP | START  3. Read the article cards of the list
+2026-11-30T15:27:31.034Z | INFO  | UI   | Read the text of title of the article card 1: "Lessons from the Desk with Ilan Weiss"
+2026-11-30T15:27:31.037Z | INFO  | UI   | Read the address of article card 1: "/news-and-insights/q-and-a-with-ilan-weiss"
+2026-11-30T15:27:31.041Z | INFO  | UI   | Read the text of title of the article card 2: "From Intern to Portfolio Manager"
+2026-11-30T15:27:31.047Z | INFO  | UI   | Read the address of article card 2: "/news-and-insights/intern-to-pm"
+2026-11-30T15:27:31.051Z | INFO  | UI   | Read the text of title of the article card 3: "Lessons from the Desk with BAM Partner Matt Jacobs"
+2026-11-30T15:27:31.057Z | INFO  | UI   | Read the address of article card 3: "/news-and-insights/q-and-a-with-matt-jacobs"
+2026-11-30T15:27:31.061Z | INFO  | UI   | Read the text of title of the article card 4: "Inside Balyasny's Annual AI Hackathon"
+2026-11-30T15:27:31.064Z | INFO  | UI   | Read the address of article card 4: "/news-and-insights/balyasny-ai-hackathon"
+2026-11-30T15:27:31.066Z | INFO  | UI   | Read the text of title of the article card 5: "Anthem: Developing the Next Generation of Portfolio Managers at BAM"
+2026-11-30T15:27:31.068Z | INFO  | UI   | Read the address of article card 5: "/news-and-insights/anthem-program"
+2026-11-30T15:27:31.069Z | INFO  | UI   | Read the text of title of the article card 6: "Student Investors Attend BAM’s 2026 Winter Stock Pitch Competition"
+2026-11-30T15:27:31.071Z | INFO  | UI   | Read the address of article card 6: "/news-and-insights/2026-balyasny-stock-pitch-competition"
+2026-11-30T15:27:31.074Z | INFO  | UI   | Read the text of title of the article card 7: "Balyasny Applied AI Team Featured in OpenAI Customer Story"
+2026-11-30T15:27:31.075Z | INFO  | UI   | Read the address of article card 7: "/news-and-insights/balyasny-openai-feature"
+2026-11-30T15:27:31.077Z | INFO  | UI   | Read the text of title of the article card 8: "Catalyst – A New Program for Launching Your Career on Our Equities Team"
+2026-11-30T15:27:31.081Z | INFO  | UI   | Read the address of article card 8: "/news-and-insights/catalyst-program-q-and-a"
+2026-11-30T15:27:31.084Z | INFO  | UI   | Read the text of title of the article card 9: "Balyasny’s Presence in EMEA"
+2026-11-30T15:27:31.086Z | INFO  | UI   | Read the address of article card 9: "/news-and-insights/balyasny-presence-emea"
+2026-11-30T15:27:31.088Z | INFO  | UI   | Read the text of title of the article card 10: "Balyasny Hosts Fall Stock Pitch Competition"
+2026-11-30T15:27:31.090Z | INFO  | UI   | Read the address of article card 10: "/news-and-insights/balyasny-fall-stock-pitch"
+2026-11-30T15:27:31.092Z | INFO  | UI   | Read the text of title of the article card 11: "Dmitry Balyasny Featured in Institutional Investor"
+2026-11-30T15:27:31.099Z | INFO  | UI   | Read the address of article card 11: "/news-and-insights/dmitry-balyasny-featured-institutional-investor"
+2026-11-30T15:27:31.103Z | INFO  | UI   | Read the text of title of the article card 12: "How Balyasny Has Grown in Asia"
+2026-11-30T15:27:31.106Z | INFO  | UI   | Read the address of article card 12: "/news-and-insights/how-balyasny-has-grown-in-asia"
+2026-11-30T15:27:31.106Z | INFO  | STEP | PASSED 3. Read the article cards of the list
+2026-11-30T15:27:31.132Z | INFO  | STEP | START  4. Click the page number 2 under the list
+2026-11-30T15:27:31.135Z | INFO  | UI   | Read the address of article card 1: "/news-and-insights/q-and-a-with-ilan-weiss"
+2026-11-30T15:27:31.135Z | INFO  | UI   | Scroll to page 2 of the pager
+2026-11-30T15:27:31.178Z | INFO  | UI   | Click page 2 of the pager
+2026-11-30T15:27:32.019Z | INFO  | STEP | PASSED 4. Click the page number 2 under the list
+2026-11-30T15:27:32.034Z | INFO  | STEP | START  5. Read the article cards of the list
+2026-11-30T15:27:32.040Z | INFO  | UI   | Read the text of title of the article card 1: "From Intern to Full-Time Engineer"
+2026-11-30T15:27:32.042Z | INFO  | UI   | Read the address of article card 1: "/news-and-insights/from-intern-to-full-time-engineer"
+2026-11-30T15:27:32.044Z | INFO  | UI   | Read the text of title of the article card 2: "How Balyasny Supports Analyst Development"
+2026-11-30T15:27:32.045Z | INFO  | UI   | Read the address of article card 2: "/news-and-insights/analyst-development-balyasny"
+2026-11-30T15:27:32.047Z | INFO  | UI   | Read the text of title of the article card 3: "Balyasny Hosts Winter Stock Pitch Competition for Student Investors"
+2026-11-30T15:27:32.049Z | INFO  | UI   | Read the address of article card 3: "/news-and-insights/balyasny-winter-stock-pitch"
+2026-11-30T15:27:32.051Z | INFO  | UI   | Read the text of title of the article card 4: "How Balyasny's Fixed Income & Macro Teams Collaborate Across Strategies and Geographies"
+2026-11-30T15:27:32.052Z | INFO  | UI   | Read the address of article card 4: "/news-and-insights/how-balyasny-s-macro-teams-collaborate-across-strategies-and-geographies"
+2026-11-30T15:27:32.054Z | INFO  | UI   | Read the text of title of the article card 5: "How to Land a Balyasny Internship"
+2026-11-30T15:27:32.055Z | INFO  | UI   | Read the address of article card 5: "/news-and-insights/how-to-land-a-balyasny-internship"
+2026-11-30T15:27:32.057Z | INFO  | UI   | Read the text of title of the article card 6: "Senior Additions to Balyasny Leadership Team"
+2026-11-30T15:27:32.058Z | INFO  | UI   | Read the address of article card 6: "/news-and-insights/balyasny-senior-additions"
+2026-11-30T15:27:32.060Z | INFO  | UI   | Read the text of title of the article card 7: "Balyasny's First Stock Pitch Competition"
+2026-11-30T15:27:32.062Z | INFO  | UI   | Read the address of article card 7: "/news-and-insights/bam-s-first-stock-pitch-competition"
+2026-11-30T15:27:32.063Z | INFO  | UI   | Read the text of title of the article card 8: "David Rubenstein Interviews Dmitry Balyasny for Bloomberg Wealth"
+2026-11-30T15:27:32.065Z | INFO  | UI   | Read the address of article card 8: "/news-and-insights/bloomberg-wealth-dmitry-balyasny"
+2026-11-30T15:27:32.066Z | INFO  | UI   | Read the text of title of the article card 9: "Francine Fang Joining Balyasny as Global Head of Systematic"
+2026-11-30T15:27:32.068Z | INFO  | UI   | Read the address of article card 9: "/news-and-insights/francine-fang-joining-balyasny-as-global-head-of-systematic"
+2026-11-30T15:27:32.070Z | INFO  | UI   | Read the text of title of the article card 10: "Dmitry Balyasny Appears on Capital Allocators Podcast"
+2026-11-30T15:27:32.071Z | INFO  | UI   | Read the address of article card 10: "/news-and-insights/dmitry-balyasny-appears-on-capital-allocators-podcast"
+2026-11-30T15:27:32.073Z | INFO  | UI   | Read the text of title of the article card 11: "Dmitry Balyasny Appears on the Invest Like The Best Podcast"
+2026-11-30T15:27:32.074Z | INFO  | UI   | Read the address of article card 11: "/news-and-insights/invest-like-the-best-dmitry-balyasny"
+2026-11-30T15:27:32.074Z | INFO  | STEP | PASSED 5. Read the article cards of the list
+2026-11-30T15:27:32.098Z | INFO  | STEP | START  6. Check that the address is the address of page 2 of the list
+2026-11-30T15:27:32.098Z | INFO  | STEP | PASSED 6. Check that the address is the address of page 2 of the list
+2026-11-30T15:27:32.131Z | INFO  | STEP | START  7. Check that the two pages of the list have no article in common
+2026-11-30T15:27:32.131Z | INFO  | STEP | PASSED 7. Check that the two pages of the list have no article in common
+2026-11-30T15:27:32.164Z | INFO  | STEP | START  8. Click the first card of the list: "From Intern to Full-Time Engineer"
+2026-11-30T15:27:32.164Z | INFO  | UI   | Click article card 1
+2026-11-30T15:27:34.012Z | INFO  | NET  | Dropped a telemetry request: POST https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT
+2026-11-30T15:27:34.053Z | INFO  | STEP | PASSED 8. Click the first card of the list: "From Intern to Full-Time Engineer"
+2026-11-30T15:27:34.083Z | INFO  | STEP | START  9. Check that the page is the article "From Intern to Full-Time Engineer"
+2026-11-30T15:27:34.087Z | INFO  | STEP | PASSED 9. Check that the page is the article "From Intern to Full-Time Engineer"
+2026-11-30T15:27:34.118Z | INFO  | STEP | START  10. Go back in the browser
+2026-11-30T15:27:34.118Z | INFO  | UI   | Go back in the browser history
+2026-11-30T15:27:34.145Z | INFO  | NET  | Dropped a telemetry request: POST https://www.youtube.com/api/stats/atr
+2026-11-30T15:27:34.148Z | INFO  | NET  | Dropped a telemetry request: POST https://www.youtube.com/youtubei/v1/log_event
+2026-11-30T15:27:34.148Z | INFO  | STEP | PASSED 10. Go back in the browser
+2026-11-30T15:27:34.185Z | INFO  | STEP | START  11. Check that the list is on page 2 again, with "From Intern to Full-Time Engineer" as its first article
+2026-11-30T15:27:34.189Z | INFO  | STEP | PASSED 11. Check that the list is on page 2 again, with "From Intern to Full-Time Engineer" as its first article
+2026-11-30T15:27:34.216Z | INFO  | TEST | END    passed

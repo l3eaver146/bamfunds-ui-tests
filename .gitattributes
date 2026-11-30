@@ -1,0 +1,19 @@
+# How git stores the files of this project.
+
+# Text files have LF line endings in the repository and in the working folder, on every system.
+# So a file is the same on Windows, macOS and Linux, and a diff never shows "every line changed".
+# `text=auto` lets git decide what is text. A file that it sees as binary is left as it is.
+* text=auto eol=lf
+
+# Images are binary. Git must not change their bytes and must not try to show them as a text diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+
+# docs/test-report/ is the saved report of one green run. `scripts/save-report.mjs` writes it, people do not.
+# `-text`: the files are stored byte for byte, as the reporters wrote them.
+# `linguist-generated`: GitHub folds them in a diff and does not count them as source code of the project.
+docs/test-report/** -text linguist-generated=true

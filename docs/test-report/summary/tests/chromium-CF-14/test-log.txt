@@ -1,0 +1,36 @@
+2026-11-30T15:27:19.435Z | INFO  | TEST | START  CF-14 The browser stops an e-mail with nothing after the at sign
+2026-11-30T15:27:19.464Z | INFO  | SQL  | SELECT first_name, last_name, email, company, phone, topic, message FROM contact_requests WHERE data_set = $1 ["all-fields"] -> 1 row(s)
+2026-11-30T15:27:19.464Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:19.464Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:20.901Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:21.113Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:21.162Z | INFO  | STEP | START  2. Click "Contact Us" in the footer
+2026-11-30T15:27:21.162Z | INFO  | UI   | Click link "Contact Us" of the footer
+2026-11-30T15:27:22.051Z | INFO  | STEP | PASSED 2. Click "Contact Us" in the footer
+2026-11-30T15:27:22.075Z | INFO  | STEP | START  3. Fill the contact form. First Name "Kane"; Last Name "Kautzer"; E-mail Address "user@"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0104"; Topic "Investor Relations"; Your Message "Automated UI test. This message must never be sent. Please ignore it."
+2026-11-30T15:27:22.075Z | INFO  | UI   | Type "Kane" into field "First Name"
+2026-11-30T15:27:22.082Z | INFO  | UI   | Type "Kautzer" into field "Last Name"
+2026-11-30T15:27:22.092Z | INFO  | UI   | Type "user@" into field "E-mail Address"
+2026-11-30T15:27:22.099Z | INFO  | UI   | Type "QA automation test" into field "Company/School Name"
+2026-11-30T15:27:22.107Z | INFO  | UI   | Type "+1 312 555 0104" into field "Phone Number"
+2026-11-30T15:27:22.115Z | INFO  | UI   | Select "Investor Relations" in list "Topic"
+2026-11-30T15:27:22.124Z | INFO  | UI   | Type "Automated UI test. This message must never be sent. Please ignore it." into field "Your Message"
+2026-11-30T15:27:22.130Z | INFO  | STEP | PASSED 3. Fill the contact form. First Name "Kane"; Last Name "Kautzer"; E-mail Address "user@"; Company/School Name "QA automation test"; Phone Number "+1 312 555 0104"; Topic "Investor Relations"; Your Message "Automated UI test. This message must never be sent. Please ignore it."
+2026-11-30T15:27:22.191Z | INFO  | STEP | START  4. Go offline and click "Submit"
+2026-11-30T15:27:22.761Z | INFO  | NET  | Stopped a page-load write request: POST https://www.google.com/recaptcha/api2/reload
+2026-11-30T15:27:22.766Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:22.767Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:22.768Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:22.769Z | INFO  | NET  | Dropped a telemetry request: POST https://www.google.com/recaptcha/api2/clr
+2026-11-30T15:27:23.051Z | INFO  | NET  | The browser is offline now
+2026-11-30T15:27:23.051Z | INFO  | UI   | Start counting the "invalid" events of field "E-mail Address"
+2026-11-30T15:27:23.057Z | INFO  | UI   | Click button "Submit"
+2026-11-30T15:27:23.091Z | INFO  | STEP | PASSED 4. Go offline and click "Submit"
+2026-11-30T15:27:23.109Z | INFO  | STEP | START  5. Check that the browser stopped the form at the e-mail field, and the page shows no error of its own
+2026-11-30T15:27:23.112Z | INFO  | UI   | Read the number of "invalid" events of field "E-mail Address": 1
+2026-11-30T15:27:23.118Z | INFO  | UI   | Read the browser validation of field "E-mail Address": {"valid":false,"typeMismatch":true,"message":"Please enter a part following '@'. 'user@' is incomplete."}
+2026-11-30T15:27:23.137Z | INFO  | STEP | PASSED 5. Check that the browser stopped the form at the e-mail field, and the page shows no error of its own
+2026-11-30T15:27:23.187Z | INFO  | STEP | START  6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:23.205Z | INFO  | UI   | Read the chosen option of list "Topic": "Investor Relations"
+2026-11-30T15:27:23.206Z | INFO  | STEP | PASSED 6. Check that the form was not sent: it still shows the typed values, and the page sent nothing
+2026-11-30T15:27:23.250Z | INFO  | TEST | END    passed

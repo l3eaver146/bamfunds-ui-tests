@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(./eslint.config.mjs)",
+      "Edit(./lint-canaries/**)",
+      "Edit(./playwright.config.ts)",
+      "Edit(./.github/**)",
+      "Edit(./.claude/**)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-on-edit.mjs",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

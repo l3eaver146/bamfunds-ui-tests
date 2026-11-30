@@ -1,0 +1,226 @@
+# UI tests in CI.
+#
+# One run has three stages:
+#   1. check   static checks and the self-tests of the framework. They are offline: no request goes to the site.
+#   2. ui      the tests of the public site, split into shards. Each shard runs on its own machine, all at once.
+#   3. report  one HTML report and one summary, built from the results of all shards.
+#
+# The run needs no secrets, no API keys and no paid services.
+
+name: UI tests
+
+on:
+  # A commit that changes only documents starts no run. The saved report in docs/ is one of them.
+  # The public site should not get visits because of a change in a text.
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  # A manual run from the Actions tab. `grep` makes it smaller, for example only the smoke tests.
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: 'Run only the tests whose title or tag matches this text, for example @smoke. Empty: all tests.'
+        required: false
+        type: string
+        default: ''
+
+# The workflow can only read the repository. It cannot push, comment or change settings.
+permissions:
+  contents: read
+
+# One run at a time for the whole repository: the group name has no branch in it.
+# The tests open a real public site. Two runs at once would double the load on it.
+# A new run waits for the running one and does not cancel it, so a report is never cut in the middle.
+# GitHub keeps one waiting run per group: an older waiting run gives its place to a newer one.
+concurrency:
+  group: ui-tests-on-the-public-site
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Static checks and self-tests
+    # A fixed image, not `ubuntu-latest`: the system libraries of the browser do not change on their own.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # The Node.js version comes from .nvmrc. `nvm use` reads the same file on a developer machine.
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json says. It fails when the lock file and package.json disagree.
+      - name: Install packages
+        run: npm ci
+
+      - name: Type check and lint
+        run: npm run check
+
+      # Only Chromium, with the system packages it needs. The other browsers are not used.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # The self-tests check the framework on pages that they build themselves.
+      # A broken framework stops the run here, before any request to the real site.
+      - name: Run the self-tests of the framework
+        id: self-tests
+        run: npx playwright test --project=self-test
+
+      - name: Keep the report of failed self-tests
+        if: ${{ failure() && steps.self-tests.conclusion == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: self-test-report
+          path: test-report/
+          retention-days: 3
+
+  ui:
+    name: Site tests (shard ${{ matrix.shard }} of ${{ matrix.total }})
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      # A failed shard must not stop the other shards: the report has to show every test.
+      fail-fast: false
+      # Shards: Playwright cuts the list of tests into `total` parts, and every machine runs one part.
+      # The config has `fullyParallel: true`, so the list is cut by test, not by file, and the parts are even.
+      # A part may be empty when `grep` leaves fewer tests than shards. Such a shard passes.
+      # The tests share nothing, so the run time goes down as the number of shards goes up.
+      # To add a shard, add its number to `shard` and write the new count into `total`.
+      matrix:
+        shard: [1, 2, 3]
+        total: [3]
+    env:
+      # The speed comes from the shards. One worker per shard keeps the load on the public site low:
+      # 3 browsers at once in total (a local run uses 2). For an own test environment raise both numbers.
+      WORKERS: '1'
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      # The browser is downloaded again in every job. A cache would not help:
+      # to restore it takes about as long as the download, and system packages cannot be cached.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # `--reporter=blob` replaces the reporters of the config for this run. A shard writes only its raw
+      # results into blob-report/ (a zip file with steps, logs, screenshots and traces) and dots into the log.
+      # A report of one shard would show a third of the tests, so the reports are built once, in the next job.
+      #
+      # A failed site test gets one more attempt: `retries: 1` in the project "chromium" of the config.
+      # It is not hidden: a test that passed only on its second attempt is "flaky" in the report, not "passed",
+      # and the summary on the page of the run lists it with the error of the failed attempt.
+      - name: Run the tests of this shard
+        env:
+          SHARD: ${{ matrix.shard }}/${{ matrix.total }}
+          # A person types this text. It comes in as a variable, so the shell never runs it as a command.
+          GREP: ${{ inputs.grep }}
+        run: |
+          args=(--project=chromium "--shard=$SHARD" --reporter=blob)
+          if [ -n "$GREP" ]; then
+            args+=(--grep "$GREP")
+          fi
+          npx playwright test "${args[@]}"
+
+      # `!cancelled()`: the results are kept after failed tests too. A failed test is what the report is for.
+      # One day is enough: the next job reads the file a few minutes later.
+      - name: Keep the results of this shard for the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 1
+          if-no-files-found: error
+
+  report:
+    name: One report for all shards
+    needs: ui
+    # The report is built after failed tests too. It is not built when the shards did not run at all
+    # (the `check` job failed) or when a person cancelled the run.
+    if: ${{ !cancelled() && needs.ui.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The code is needed here too: the merge config, the summary reporter and the source lines of the tests.
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # No browser in this job: `merge-reports` only reads files.
+      - name: Install packages
+        run: npm ci
+
+      # `merge-multiple` puts the zip files of all shards into one folder. Their names differ by the shard number.
+      - name: Get the results of all shards
+        uses: actions/download-artifact@v8
+        with:
+          pattern: blob-report-*
+          path: all-blob-reports
+          merge-multiple: true
+
+      # The same reporters as in a local run (see playwright.merge.config.ts) write into test-report/.
+      # In CI one of them is `github`: it marks every failed test on the page of the run.
+      # Failed tests do not fail this step. They make their shard red, and this job only builds the report.
+      - name: Build one report from all shards
+        run: npx playwright merge-reports -c playwright.merge.config.ts all-blob-reports
+
+      # The summary is shown on the page of the run, so nobody has to download a file to see the result.
+      # A missing summary is an error here. The summary reporter never fails a run by itself,
+      # so without this check a broken summary would stay unnoticed.
+      #
+      # GitHub shows at most 1 MiB of text per step. It drops a longer text as a whole, and the step stays green.
+      # The table of a run with thousands of tests can be longer, so it is cut after the last row that fits.
+      # The top of the summary stays: the status, the totals and the failed tests.
+      - name: Show the summary on the page of the run
+        if: ${{ !cancelled() }}
+        env:
+          SUMMARY: test-report/summary/summary.md
+          MAX_BYTES: '1000000'
+        run: |
+          if [ ! -f "$SUMMARY" ]; then
+            echo "No summary: $SUMMARY was not written." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          {
+            # The note goes first, so a reader sees it above a long table.
+            echo '> The full report (HTML, screenshots, logs) is in the artifact `test-report` of this run.'
+            echo '> The links below lead to files of that report, so they work only in the downloaded copy.'
+            echo
+            if [ "$(wc -c < "$SUMMARY")" -le "$MAX_BYTES" ]; then
+              cat "$SUMMARY"
+            else
+              # The cut can go through the middle of a row, so `sed` removes the last line.
+              head -c "$MAX_BYTES" "$SUMMARY" | sed '$d'
+              printf '\n**The summary is cut here: it is too long for this page. The artifact has the whole text.**\n'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: test-report/
+          retention-days: 14

@@ -1,0 +1,117 @@
+2026-11-30T15:27:26.123Z | INFO  | TEST | START  LD-02 A founder card opens the profile of this founder, and the profile links lead to profiles that agree with their cards
+2026-11-30T15:27:26.165Z | INFO  | STEP | START  1. Open the home page
+2026-11-30T15:27:26.165Z | INFO  | UI   | Open the address /
+2026-11-30T15:27:27.589Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:27.915Z | INFO  | STEP | PASSED 1. Open the home page
+2026-11-30T15:27:27.961Z | INFO  | STEP | START  2. Hover over "About Us" in the header
+2026-11-30T15:27:27.961Z | INFO  | UI   | Hover over menu "About Us" of the header
+2026-11-30T15:27:28.068Z | INFO  | STEP | PASSED 2. Hover over "About Us" in the header
+2026-11-30T15:27:28.094Z | INFO  | STEP | START  3. Click "Leadership" in the menu "About Us"
+2026-11-30T15:27:28.094Z | INFO  | UI   | Click link "Leadership" of menu "About Us" of the header
+2026-11-30T15:27:28.985Z | INFO  | STEP | PASSED 3. Click "Leadership" in the menu "About Us"
+2026-11-30T15:27:29.012Z | INFO  | STEP | START  4. Read the cards of all the leaders
+2026-11-30T15:27:29.025Z | INFO  | UI   | Read the text of leader card 1: "Dmitry Balyasny\\nManaging Partner & Chief Investment Officer"
+2026-11-30T15:27:29.029Z | INFO  | UI   | Read the address of leader card 1: "/about-us/leadership/dmitry-balyasny"
+2026-11-30T15:27:29.031Z | INFO  | UI   | Read the text of leader card 2: "Taylor O'Malley\\nCo-Founding Partner & Chairman"
+2026-11-30T15:27:29.034Z | INFO  | UI   | Read the address of leader card 2: "/about-us/leadership/taylor-o-malley"
+2026-11-30T15:27:29.036Z | INFO  | UI   | Read the text of leader card 3: "Scott Schroeder\\nCo-Founding Partner"
+2026-11-30T15:27:29.038Z | INFO  | UI   | Read the address of leader card 3: "/about-us/leadership/scott-schroeder"
+2026-11-30T15:27:29.040Z | INFO  | UI   | Read the text of leader card 4: "Kevin Byrne\\nChief Operating Officer"
+2026-11-30T15:27:29.042Z | INFO  | UI   | Read the address of leader card 4: "/about-us/leadership/kevin-byrne"
+2026-11-30T15:27:29.045Z | INFO  | UI   | Read the text of leader card 5: "Dan Deighton\\nGlobal Head of Commodities"
+2026-11-30T15:27:29.048Z | INFO  | UI   | Read the address of leader card 5: "/about-us/leadership/dan-deighton"
+2026-11-30T15:27:29.050Z | INFO  | UI   | Read the text of leader card 6: "Francine Fang\\nGlobal Head of Systematic"
+2026-11-30T15:27:29.052Z | INFO  | UI   | Read the address of leader card 6: "/about-us/leadership/francine-fang"
+2026-11-30T15:27:29.055Z | INFO  | UI   | Read the text of leader card 7: "Steven Goldberg\\nPartner & Global Co-Head of Fixed Income & Macro"
+2026-11-30T15:27:29.058Z | INFO  | UI   | Read the address of leader card 7: "/about-us/leadership/steven-goldberg"
+2026-11-30T15:27:29.060Z | INFO  | UI   | Read the text of leader card 8: "Nilsson Kocher\\nPartner & Global Co-Head of Fixed Income & Macro"
+2026-11-30T15:27:29.064Z | INFO  | UI   | Read the address of leader card 8: "/about-us/leadership/nilsson-kocher"
+2026-11-30T15:27:29.067Z | INFO  | UI   | Read the text of leader card 9: "Alex Lurye\\nPartner & Chief Risk Officer"
+2026-11-30T15:27:29.070Z | INFO  | UI   | Read the address of leader card 9: "/about-us/leadership/alex-lurye"
+2026-11-30T15:27:29.073Z | INFO  | UI   | Read the text of leader card 10: "Gappy Paleologo\\nGlobal Head of Quantitative Research"
+2026-11-30T15:27:29.076Z | INFO  | UI   | Read the address of leader card 10: "/about-us/leadership/gappy-paleologo"
+2026-11-30T15:27:29.079Z | INFO  | UI   | Read the text of leader card 11: "Kevin Russell\\nGlobal Head of Multi-Asset Arbitrage"
+2026-11-30T15:27:29.082Z | INFO  | UI   | Read the address of leader card 11: "/about-us/leadership/kevin-russell"
+2026-11-30T15:27:29.085Z | INFO  | UI   | Read the text of leader card 12: "Andrew Tsai\\nCEO of International"
+2026-11-30T15:27:29.087Z | INFO  | UI   | Read the address of leader card 12: "/about-us/leadership/andrew-tsai"
+2026-11-30T15:27:29.089Z | INFO  | UI   | Read the text of leader card 13: "Bill Wappler\\nPartner & Global Director of Research"
+2026-11-30T15:27:29.092Z | INFO  | UI   | Read the address of leader card 13: "/about-us/leadership/bill-wappler"
+2026-11-30T15:27:29.095Z | INFO  | UI   | Read the text of leader card 14: "Ilan Weiss\\nGlobal Co-Head of Equities"
+2026-11-30T15:27:29.097Z | INFO  | UI   | Read the address of leader card 14: "/about-us/leadership/ilan-weiss"
+2026-11-30T15:27:29.099Z | INFO  | UI   | Read the text of leader card 15: "Jennifer Blake\\nPartner, Senior Managing Director, Global Head of Business Development"
+2026-11-30T15:27:29.101Z | INFO  | UI   | Read the address of leader card 15: "/about-us/leadership/jennifer-blake"
+2026-11-30T15:27:29.103Z | INFO  | UI   | Read the text of leader card 16: "Charlie Flanagan\\nChief AI Officer"
+2026-11-30T15:27:29.105Z | INFO  | UI   | Read the address of leader card 16: "/about-us/leadership/charlie-flanagan"
+2026-11-30T15:27:29.107Z | INFO  | UI   | Read the text of leader card 17: "Mike Grimaldi\\nChief Technology Officer"
+2026-11-30T15:27:29.109Z | INFO  | UI   | Read the address of leader card 17: "/about-us/leadership/michael-grimaldi"
+2026-11-30T15:27:29.112Z | INFO  | UI   | Read the text of leader card 18: "Brooke Harlow\\nChief Global Affairs Officer"
+2026-11-30T15:27:29.115Z | INFO  | UI   | Read the address of leader card 18: "/about-us/leadership/brooke-harlow"
+2026-11-30T15:27:29.117Z | INFO  | UI   | Read the text of leader card 19: "Aleem Jivraj\\nChief Operating Officer, Asia"
+2026-11-30T15:27:29.119Z | INFO  | UI   | Read the address of leader card 19: "/about-us/leadership/aleem-jivraj"
+2026-11-30T15:27:29.121Z | INFO  | UI   | Read the text of leader card 20: "Ed Keller\\nGlobal Head of Resource Management"
+2026-11-30T15:27:29.124Z | INFO  | UI   | Read the address of leader card 20: "/about-us/leadership/ed-keller"
+2026-11-30T15:27:29.126Z | INFO  | UI   | Read the text of leader card 21: "Joe Lanzillotti\\nChief Financial Officer"
+2026-11-30T15:27:29.129Z | INFO  | UI   | Read the address of leader card 21: "/about-us/leadership/joe-lanzillotti"
+2026-11-30T15:27:29.131Z | INFO  | UI   | Read the text of leader card 22: "Risa Lederhandler\\nChief Operating Officer, EMEA"
+2026-11-30T15:27:29.136Z | INFO  | UI   | Read the address of leader card 22: "/about-us/leadership/risa-lederhandler"
+2026-11-30T15:27:29.138Z | INFO  | UI   | Read the text of leader card 23: "Anita Nassar\\nPartner, Senior Managing Director, Global Head of Client Relationship Group"
+2026-11-30T15:27:29.140Z | INFO  | UI   | Read the address of leader card 23: "/about-us/leadership/anita-nassar"
+2026-11-30T15:27:29.142Z | INFO  | UI   | Read the text of leader card 24: "Tejash Patel\\nTreasurer"
+2026-11-30T15:27:29.144Z | INFO  | UI   | Read the address of leader card 24: "/about-us/leadership/tejash-patel"
+2026-11-30T15:27:29.147Z | INFO  | UI   | Read the text of leader card 25: "Matt Siclari\\nGeneral Counsel"
+2026-11-30T15:27:29.149Z | INFO  | UI   | Read the address of leader card 25: "/about-us/leadership/matt-siclari"
+2026-11-30T15:27:29.151Z | INFO  | UI   | Read the text of leader card 26: "Joe Snodgrass\\nChief Communications Officer"
+2026-11-30T15:27:29.153Z | INFO  | UI   | Read the address of leader card 26: "/about-us/leadership/joe-snodgrass"
+2026-11-30T15:27:29.155Z | INFO  | UI   | Read the text of leader card 27: "Drew Tannenbaum\\nHead of Strategy"
+2026-11-30T15:27:29.157Z | INFO  | UI   | Read the address of leader card 27: "/about-us/leadership/drew-tannenbaum"
+2026-11-30T15:27:29.159Z | INFO  | UI   | Read the text of leader card 28: "Paul Brinberg\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.162Z | INFO  | UI   | Read the address of leader card 28: "/about-us/leadership/paul-brinberg"
+2026-11-30T15:27:29.164Z | INFO  | UI   | Read the text of leader card 29: "Steve Brown\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.166Z | INFO  | UI   | Read the address of leader card 29: "/about-us/leadership/steve-brown"
+2026-11-30T15:27:29.168Z | INFO  | UI   | Read the text of leader card 30: "Mayank Chamadia\\nPartner & Portfolio Manager, Head of New York Fixed Income & Macro"
+2026-11-30T15:27:29.169Z | INFO  | UI   | Read the address of leader card 30: "/about-us/leadership/mayank-chamadia"
+2026-11-30T15:27:29.171Z | INFO  | UI   | Read the text of leader card 31: "Wade Clark\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.174Z | INFO  | UI   | Read the address of leader card 31: "/about-us/leadership/wade-clark"
+2026-11-30T15:27:29.176Z | INFO  | UI   | Read the text of leader card 32: "Sebastiaan De Boe\\nPartner & Portfolio Manager, Head of EMEA Equities"
+2026-11-30T15:27:29.179Z | INFO  | UI   | Read the address of leader card 32: "/about-us/leadership/sebastiaan-de-boe"
+2026-11-30T15:27:29.181Z | INFO  | UI   | Read the text of leader card 33: "Jing Ge\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.183Z | INFO  | UI   | Read the address of leader card 33: "/about-us/leadership/jing-ge"
+2026-11-30T15:27:29.185Z | INFO  | UI   | Read the text of leader card 34: "Jay Hew\\nPartner & Portfolio Manager, Head of Asia Fixed Income & Macro"
+2026-11-30T15:27:29.186Z | INFO  | UI   | Read the address of leader card 34: "/about-us/leadership/jay-hew"
+2026-11-30T15:27:29.188Z | INFO  | UI   | Read the text of leader card 35: "Matt Jacobs\\nPartner & Senior Managing Director of Equities"
+2026-11-30T15:27:29.191Z | INFO  | UI   | Read the address of leader card 35: "/about-us/leadership/matt-jacobs"
+2026-11-30T15:27:29.194Z | INFO  | UI   | Read the text of leader card 36: "David Levary\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.197Z | INFO  | UI   | Read the address of leader card 36: "/about-us/leadership/david-levary"
+2026-11-30T15:27:29.200Z | INFO  | UI   | Read the text of leader card 37: "Caesar Yuan\\nPartner & Portfolio Manager"
+2026-11-30T15:27:29.202Z | INFO  | UI   | Read the address of leader card 37: "/about-us/leadership/caesar-yuan"
+2026-11-30T15:27:29.202Z | INFO  | STEP | PASSED 4. Read the cards of all the leaders
+2026-11-30T15:27:29.228Z | INFO  | STEP | START  5. Click the card of Dmitry Balyasny in the group "Founders"
+2026-11-30T15:27:29.228Z | INFO  | UI   | Click card of Dmitry Balyasny in the group "Founders"
+2026-11-30T15:27:29.613Z | INFO  | STEP | PASSED 5. Click the card of Dmitry Balyasny in the group "Founders"
+2026-11-30T15:27:29.626Z | INFO  | STEP | START  6. Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer
+2026-11-30T15:27:29.646Z | INFO  | STEP | PASSED 6. Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer
+2026-11-30T15:27:29.660Z | INFO  | STEP | START  7. Check that the profile shows a loaded photo of Dmitry Balyasny
+2026-11-30T15:27:29.672Z | INFO  | UI   | Read the loaded state of photo of Dmitry Balyasny: true
+2026-11-30T15:27:29.673Z | INFO  | STEP | PASSED 7. Check that the profile shows a loaded photo of Dmitry Balyasny
+2026-11-30T15:27:29.692Z | INFO  | STEP | START  8. Click "Next Profile"
+2026-11-30T15:27:29.695Z | INFO  | UI   | Read the address of link "Next Profile": "/about-us/leadership/scott-schroeder"
+2026-11-30T15:27:29.695Z | INFO  | UI   | Click link "Next Profile"
+2026-11-30T15:27:29.921Z | INFO  | STEP | PASSED 8. Click "Next Profile"
+2026-11-30T15:27:30.068Z | INFO  | STEP | START  9. Check that the page is the profile of another person, not of Dmitry Balyasny
+2026-11-30T15:27:30.068Z | INFO  | STEP | PASSED 9. Check that the page is the profile of another person, not of Dmitry Balyasny
+2026-11-30T15:27:30.094Z | INFO  | STEP | START  10. Check that the page is the profile of Scott Schroeder, Co-Founding Partner
+2026-11-30T15:27:30.111Z | INFO  | STEP | PASSED 10. Check that the page is the profile of Scott Schroeder, Co-Founding Partner
+2026-11-30T15:27:30.128Z | INFO  | STEP | START  11. Click "Previous Profile"
+2026-11-30T15:27:30.132Z | INFO  | UI   | Read the address of link "Previous Profile": "/about-us/leadership/dmitry-balyasny"
+2026-11-30T15:27:30.132Z | INFO  | UI   | Click link "Previous Profile"
+2026-11-30T15:27:30.266Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:30.437Z | INFO  | STEP | PASSED 11. Click "Previous Profile"
+2026-11-30T15:27:30.629Z | INFO  | STEP | START  12. Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer
+2026-11-30T15:27:30.643Z | INFO  | STEP | PASSED 12. Check that the page is the profile of Dmitry Balyasny, Managing Partner & Chief Investment Officer
+2026-11-30T15:27:30.656Z | INFO  | STEP | START  13. Click "See our leaders"
+2026-11-30T15:27:30.656Z | INFO  | UI   | Click link "See our leaders"
+2026-11-30T15:27:30.728Z | INFO  | NET  | Dropped a telemetry request: GET https://www.google-analytics.com/analytics.js
+2026-11-30T15:27:31.010Z | INFO  | STEP | PASSED 13. Click "See our leaders"
+2026-11-30T15:27:31.186Z | INFO  | STEP | START  14. Check that the Leadership page is open
+2026-11-30T15:27:31.198Z | INFO  | STEP | PASSED 14. Check that the Leadership page is open
+2026-11-30T15:27:31.221Z | INFO  | TEST | END    passed
